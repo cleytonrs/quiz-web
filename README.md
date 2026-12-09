@@ -2,6 +2,9 @@
 
 [![CI](https://github.com/cleytonrs/quiz-web/actions/workflows/ci.yml/badge.svg)](https://github.com/cleytonrs/quiz-web/actions/workflows/ci.yml)
 
+👉 **Live demo:** [quiz app](https://salmon-island-08ae0690f.3.azurestaticapps.net) · [API (Swagger)](https://quiz-api.victoriouswater-e6851186.centralus.azurecontainerapps.io/swagger)  
+_First load after inactivity may take 30–60 s while the serverless API and database wake up._
+
 Single-page application (SPA) for a quiz platform that allows users to browse quizzes, take timed sessions, view results, and manage quiz content through an admin interface. Built with Angular 21 and communicates with the .NET REST API in [quiz-api](https://github.com/cleytonrs/quiz-api).
 
 ## Technology Stack
@@ -55,7 +58,7 @@ Change the `target` to match your backend URL. The proxy is automatically used b
 
 ### Environment
 
-No additional environment files are needed for development. The proxy handles API routing transparently — all API calls use relative paths (`/api/...`).
+Services always call relative paths (`/api/...`). In development `apiBaseUrl` is empty (`src/environments/environment.ts`) and the proxy forwards the calls to the local API. In production builds `environment.production.ts` provides the API URL, and `apiBaseUrlInterceptor` prefixes `/api` requests with it.
 
 ## Getting Started
 
@@ -249,6 +252,21 @@ ng serve --port 4201
 ### Proxy not working
 
 Ensure `angular.json` has `"proxyConfig": "proxy.conf.json"` under `serve > options`. The proxy only works with `ng serve`, not with production builds.
+
+## Deployment (live demo)
+
+The app is deployed to **Azure Static Web Apps** (Free plan) by the `deploy` job in
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) on every push to `main`:
+
+1. Builds the production bundle with `apiBaseUrl` set to the deployed
+   [quiz-api](https://github.com/cleytonrs/quiz-api) (`API_BASE_URL` repository variable).
+2. Signs in to Azure with OpenID Connect (no stored credentials) and uploads `dist/quiz-app/browser`.
+
+`public/staticwebapp.config.json` rewrites unknown routes to `index.html` so Angular
+deep links work after a page refresh.
+
+> The first request after a period of inactivity can take 30–60 seconds while the API and
+> its serverless database resume.
 
 ## License
 
