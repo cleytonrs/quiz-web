@@ -1,6 +1,8 @@
 # Quiz App - Frontend
 
-Single-page application (SPA) for a quiz platform that allows users to browse quizzes, take timed sessions, view results, and manage quiz content through an admin interface. Built with Angular 21 and communicates with the .NET backend REST API.
+[![CI](https://github.com/cleytonrs/quiz-web/actions/workflows/ci.yml/badge.svg)](https://github.com/cleytonrs/quiz-web/actions/workflows/ci.yml)
+
+Single-page application (SPA) for a quiz platform that allows users to browse quizzes, take timed sessions, view results, and manage quiz content through an admin interface. Built with Angular 21 and communicates with the .NET REST API in [quiz-api](https://github.com/cleytonrs/quiz-api).
 
 ## Technology Stack
 
@@ -21,7 +23,7 @@ Single-page application (SPA) for a quiz platform that allows users to browse qu
 - [Node.js](https://nodejs.org/) v20+ (LTS recommended)
 - [npm](https://www.npmjs.com/) v10+
 - [Angular CLI](https://angular.dev/tools/cli) v21+
-- Backend API running (see `backend/README.md`)
+- Backend API running (see [quiz-api](https://github.com/cleytonrs/quiz-api#getting-started))
 
 ### Installing Angular CLI
 
@@ -60,7 +62,6 @@ No additional environment files are needed for development. The proxy handles AP
 ### 1. Install dependencies
 
 ```bash
-cd frontend
 npm install
 ```
 
@@ -72,7 +73,7 @@ ng serve
 
 The application will be available at `http://localhost:4200/`.
 
-> **Note:** The backend API must be running for API calls to work. See `backend/README.md` for setup instructions.
+> **Note:** The backend API must be running for API calls to work. See the [quiz-api README](https://github.com/cleytonrs/quiz-api#getting-started) for setup instructions.
 
 ### 3. Build for production
 
@@ -90,7 +91,7 @@ ng test
 
 Tests include:
 - **Unit tests** — Components, services, interceptors
-- **Property-based tests (fast-check)** — 8 formal correctness properties with 100+ iterations each
+- **Property-based tests (fast-check)** — 8 correctness properties with 100+ iterations each
 
 ### Running specific test files
 
@@ -101,7 +102,7 @@ npx ng test --include="src/app/admin/**/*.spec.ts" --no-watch
 ## Project Structure
 
 ```
-frontend/
+quiz-web/
 ├── proxy.conf.json              # API proxy configuration
 ├── angular.json                 # Angular workspace configuration
 ├── package.json                 # Dependencies and scripts
