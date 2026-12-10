@@ -39,6 +39,9 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AZURE_STATIC_WEB_APP_NAME != ''
     runs-on: ubuntu-latest
     environment: production
+    concurrency:
+      group: production-deploy
+      cancel-in-progress: false
     permissions:
       contents: read
       id-token: write # OpenID Connect login to Azure (no stored credentials)

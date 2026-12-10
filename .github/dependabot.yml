@@ -8,6 +8,10 @@ updates:
       # Major versions (Angular, TypeScript, Vitest...) are upgraded manually with `ng update`
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      # @angular/build pins the supported Vitest range; Dependabot cannot resolve that peer
+      # dependency on its own ("Error while updating peer dependency"), so Vitest is
+      # upgraded manually together with Angular (ng update)
+      - dependency-name: "vitest"
     groups:
       # A single group keeps Angular packages, Vitest and the other tooling in lockstep
       # (separate updates can break peer dependency ranges)
