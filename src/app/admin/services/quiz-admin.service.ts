@@ -12,6 +12,11 @@ export class QuizAdminService {
 
   constructor(private readonly http: HttpClient) {}
 
+  /** Full quiz including the answer key (admin-only endpoint). */
+  getQuizForEdit(id: number): Observable<QuizDetail> {
+    return this.http.get<QuizDetail>(`${this.apiUrl}/${id}/admin`);
+  }
+
   createQuiz(request: CreateQuizRequest): Observable<QuizDetail> {
     return this.http.post<QuizDetail>(this.apiUrl, request);
   }

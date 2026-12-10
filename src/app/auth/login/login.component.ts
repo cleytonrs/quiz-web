@@ -47,7 +47,9 @@ export class LoginComponent {
       },
       error: (error: HttpErrorResponse) => {
         this.isLoading = false;
-        if (error.status === 401 || error.status === 400) {
+        if (error.status === 429) {
+          this.errorMessage = error.error?.error || 'Too many attempts. Please wait a few minutes and try again.';
+        } else if (error.status === 401 || error.status === 400) {
           this.errorMessage = error.error?.error || 'Invalid email or password';
         } else {
           this.errorMessage = 'Something went wrong. Please try again.';

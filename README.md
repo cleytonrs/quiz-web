@@ -253,6 +253,21 @@ ng serve --port 4201
 
 Ensure `angular.json` has `"proxyConfig": "proxy.conf.json"` under `serve > options`. The proxy only works with `ng serve`, not with production builds.
 
+## Security
+
+- **Role-aware UI** — the JWT payload is decoded (no secrets in it) to hide admin-only navigation;
+  `adminGuard` protects `/admin/*`. The API enforces the same rules (`AdminOnly` policy), so the UI
+  checks are only a convenience.
+- **Expired sessions** — tokens are checked for expiry on startup, by the route guards and by a timer,
+  so the UI never looks signed in with an expired token.
+- **Answer key** — the quiz player only receives questions and options; the admin editor uses the
+  admin-only `GET /api/quizzes/{id}/admin` endpoint.
+- **Content-Security-Policy** and other security headers are served by Azure Static Web Apps
+  (`public/staticwebapp.config.json`); the deploy job fills in the API origin for `connect-src`.
+  Critical CSS inlining is disabled so no inline event handlers are needed.
+- **Supply chain** — Dependabot (npm, GitHub Actions), CodeQL code scanning, actions pinned to
+  commit SHAs and least-privilege workflow permissions.
+
 ## Deployment (live demo)
 
 The app is deployed to **Azure Static Web Apps** (Free plan) by the `deploy` job in

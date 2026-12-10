@@ -47,10 +47,10 @@ export class RegisterComponent {
       },
       error: (error: HttpErrorResponse) => {
         this.isLoading = false;
-        if (error.status === 409) {
-          this.errorMessage = 'Email is already in use';
-        } else if (error.status === 400) {
-          this.errorMessage = error.error?.error || 'Please check your input and try again.';
+        if (error.status === 400) {
+          this.errorMessage = error.error?.details?.[0] || error.error?.error || 'Please check your input and try again.';
+        } else if (error.status === 429) {
+          this.errorMessage = 'Too many attempts. Please wait a minute and try again.';
         } else {
           this.errorMessage = 'Something went wrong. Please try again.';
         }

@@ -6,15 +6,19 @@ on:
   pull_request:
     branches: [main]
 
+# Least privilege by default; jobs that need more ask for it explicitly
+permissions:
+  contents: read
+
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
           cache: npm
@@ -40,10 +44,10 @@ jobs:
       id-token: write # OpenID Connect login to Azure (no stored credentials)
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
           cache: npm
@@ -61,8 +65,17 @@ jobs:
       - name: Build
         run: npm run build
 
+      # The Content-Security-Policy only allows API calls to the deployed quiz-api origin
+      - name: Set API origin in the Content-Security-Policy
+        env:
+          API_BASE_URL: ${{ vars.API_BASE_URL }}
+        run: |
+          API_ORIGIN=$(echo "$API_BASE_URL" | sed -E 's|^(https?://[^/]+).*|\1|')
+          sed -i "s|__API_ORIGIN__|${API_ORIGIN}|" dist/quiz-app/browser/staticwebapp.config.json
+          grep -q "connect-src 'self' ${API_ORIGIN};" dist/quiz-app/browser/staticwebapp.config.json
+
       - name: Azure login (OIDC)
-        uses: azure/login@v2
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
@@ -79,7 +92,7 @@ jobs:
           echo "token=$token" >> "$GITHUB_OUTPUT"
 
       - name: Deploy to Azure Static Web Apps
-        uses: Azure/static-web-apps-deploy@v1
+        uses: Azure/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1 # v1
         with:
           azure_static_web_apps_api_token: ${{ steps.swa.outputs.token }}
           action: upload

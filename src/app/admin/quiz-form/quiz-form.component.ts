@@ -12,7 +12,6 @@ import {
 } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
-import { QuizService } from '../../quiz/services/quiz.service';
 import { QuizAdminService } from '../services/quiz-admin.service';
 import { NotificationService } from '../../core/services/notification.service';
 import { QuizDetail } from '../../shared/models/quiz.models';
@@ -56,7 +55,6 @@ export class QuizFormComponent implements OnInit {
     private readonly fb: FormBuilder,
     private readonly route: ActivatedRoute,
     private readonly router: Router,
-    private readonly quizService: QuizService,
     private readonly quizAdminService: QuizAdminService,
     private readonly notificationService: NotificationService
   ) {
@@ -186,7 +184,7 @@ export class QuizFormComponent implements OnInit {
 
   private loadQuiz(id: number): void {
     this.loading.set(true);
-    this.quizService.getQuiz(id).subscribe({
+    this.quizAdminService.getQuizForEdit(id).subscribe({
       next: (quiz: QuizDetail) => {
         this.populateForm(quiz);
         this.loading.set(false);

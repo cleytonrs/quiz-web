@@ -189,7 +189,7 @@ describe('QuizFormComponent', () => {
       fixture.detectChanges();
 
       // Flush the initial getQuiz request
-      const getReq = httpTesting.expectOne('/api/quizzes/42');
+      const getReq = httpTesting.expectOne('/api/quizzes/42/admin');
       expect(getReq.request.method).toBe('GET');
       getReq.flush(mockQuizDetail);
       fixture.detectChanges();
@@ -216,7 +216,7 @@ describe('QuizFormComponent', () => {
     it('should show not-found message when quiz returns 404', () => {
       fixture.detectChanges();
 
-      const getReq = httpTesting.expectOne('/api/quizzes/42');
+      const getReq = httpTesting.expectOne('/api/quizzes/42/admin');
       getReq.flush(null, { status: 404, statusText: 'Not Found' });
       fixture.detectChanges();
 

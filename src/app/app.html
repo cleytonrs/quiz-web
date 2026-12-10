@@ -5,7 +5,9 @@
   <div class="navbar-nav">
     <a routerLink="/quizzes" routerLinkActive="active" class="nav-link">Quizzes</a>
     @if (isAuthenticated) {
-      <a routerLink="/admin/quizzes" routerLinkActive="active" class="nav-link">Manage Quizzes</a>
+      @if (isAdmin) {
+        <a routerLink="/admin/quizzes" routerLinkActive="active" class="nav-link">Manage Quizzes</a>
+      }
       <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">Dashboard</a>
       <button (click)="logout()" class="nav-link btn-link">Logout</button>
     } @else {
