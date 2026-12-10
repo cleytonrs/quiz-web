@@ -9,9 +9,10 @@ updates:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
     groups:
-      angular:
-        patterns: ["@angular/*", "@angular-devkit/*"]
-      minor-and-patch:
+      # A single group keeps Angular packages, Vitest and the other tooling in lockstep
+      # (separate updates can break peer dependency ranges)
+      npm-minor-and-patch:
+        patterns: ["*"]
         update-types: [minor, patch]
 
   - package-ecosystem: github-actions
